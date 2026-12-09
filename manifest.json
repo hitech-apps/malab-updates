@@ -1,10 +1,10 @@
 {
   "app": "malab",
-  "content": 290,
-  "version": "2.9",
+  "content": 292,
+  "version": "2.9.292",
   "minShell": 21,
-  "url": "2-bundle-290-cc691cfe.html",
-  "sha256": "a023a2589fb09d0dcb4b5ef7e6fbbe5c94edeacbfa4ca618f03deaadd71f7019",
-  "bytes": 1628313,
+  "url": "4-bundle-292-2eb7b69d.html",
+  "sha256": "eb2039eb9651bc5c04b4bc8e694c2b93985bb70ef6d760c07c5ae748f424f4b4",
+  "bytes": 2699939,
   "note": ""
 }
