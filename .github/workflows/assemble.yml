@@ -2,7 +2,7 @@ name: assemble-bundle
 on:
   push:
     paths:
-      - 'assemble.trigger'
+      - '*assemble.trigger'
 permissions:
   contents: write
 jobs:
@@ -13,8 +13,9 @@ jobs:
       - name: Assemble and verify
         run: |
           set -euo pipefail
-          target=$(sed -n 1p assemble.trigger)
-          sha=$(sed -n 2p assemble.trigger)
+          t=$(ls *assemble.trigger | head -1)
+          target=$(sed -n 1p "$t")
+          sha=$(sed -n 2p "$t")
           : > "$target"
           for i in $(ls *part-*.bin | sed -E 's/.*part-([0-9]+)\.bin$/\1/' | sort -n); do
             f=$(ls *part-"$i".bin)
@@ -27,7 +28,7 @@ jobs:
           set -euo pipefail
           git config user.name "malab-updates"
           git config user.email "actions@users.noreply.github.com"
-          git rm -q assemble.trigger
+          git rm -q *assemble.trigger
           git rm -q *part-*.bin || true
           git rm -q *probe-*.bin || true
           git rm -q *probe-*.html || true
