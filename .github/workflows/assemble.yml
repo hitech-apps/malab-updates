@@ -1,0 +1,36 @@
+name: assemble-bundle
+on:
+  push:
+    paths:
+      - 'assemble.trigger'
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble and verify
+        run: |
+          set -euo pipefail
+          target=$(sed -n 1p assemble.trigger)
+          sha=$(sed -n 2p assemble.trigger)
+          : > "$target"
+          for i in $(ls *part-*.bin | sed -E 's/.*part-([0-9]+)\.bin$/\1/' | sort -n); do
+            f=$(ls *part-"$i".bin)
+            cat "$f" >> "$target"
+          done
+          echo "$sha  $target" | sha256sum -c -
+          ls -l "$target"
+      - name: Commit bundle and clean up
+        run: |
+          set -euo pipefail
+          git config user.name "malab-updates"
+          git config user.email "actions@users.noreply.github.com"
+          git rm -q assemble.trigger
+          git rm -q *part-*.bin || true
+          git rm -q *probe-*.bin || true
+          git rm -q *probe-*.html || true
+          git add -A
+          git commit -m "assemble bundle, remove chunks"
+          git push
